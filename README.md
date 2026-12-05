@@ -1,2 +1,17 @@
-# FIFO-Project-RTL-Coding
-I designed an 8-entry synchronous FIFO using Verilog/SystemVerilog. Each entry stores 8 bits of data. The design uses a write pointer, a read pointer and an occupancy counter to track stored data. Full and empty flags prevent writes when the FIFO is full and reads when it is empty. I developed a self-checking testbench to check data ordering.
+# Parameterized Synchronous FIFO (RTL Design & Verification)
+
+A parameterized, single-clock **Synchronous First-In First-Out (FIFO)** memory buffer implemented in Verilog/SystemVerilog. The design uses an extra-MSB pointer wrap-around scheme to accurately generate `full` and `empty` status flags, along with a self-checking testbench to verify strict FIFO data ordering and boundary conditions.
+
+---
+
+## Block Diagram
+
+```text
+                    +-------------------+
+       clk -------->|                   |
+     rst_n -------->|                   |-------> data_out [DATA_WIDTH-1:0]
+        cs -------->|     fifo_sync     |-------> full
+     wr_en -------->|  (Depth x Width)  |-------> empty
+     rd_en -------->|                   |
+   data_in -------->|                   |
+  [DATA_WIDTH-1:0]  +-------------------+
